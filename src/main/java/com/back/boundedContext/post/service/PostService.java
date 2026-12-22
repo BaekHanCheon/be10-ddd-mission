@@ -3,28 +3,39 @@ package com.back.boundedContext.post.service;
 import com.back.boundedContext.member.entity.Member;
 import com.back.boundedContext.post.entity.Post;
 import com.back.boundedContext.post.repository.PostRepository;
-import java.util.Optional;
+import com.back.global.eventPublisher.EventPublisher;
+import com.back.shared.post.dto.PostDto;
+import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class PostService {
-  private final PostRepository postRepository;
+    private final PostRepository postRepository;
+    private final EventPublisher eventPublisher;
 
-  public long count() {
-    return postRepository.count();
-  }
+    public long count() {
+        return postRepository.count();
+    }
 
-  public Post write(Member author, String title, String content) {
-    Post post = new Post(author, title, content);
+    public Post write(Member author, String title, String content) {
 
-    author.increaseActivityScore(3);
+        //글 작성
+        Post post = postRepository.save(new Post(author, title, content));
 
-    return postRepository.save(post);
-  }
+        eventPublisher.publish(
+                new PostCreatedEvent(
+                        new PostDto(post)
+                )
+        );//이벤트 발행
 
-  public Optional<Post> findById(int id) {
-    return postRepository.findById(id);
-  }
+        return post;
+    }
+
+    public Optional<Post> findById(int id) {
+        return postRepository.findById(id);
+    }
 }
