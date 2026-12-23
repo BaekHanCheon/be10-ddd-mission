@@ -8,6 +8,7 @@ import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.shared.member.event.MemberJoinedEvent;
+import com.back.shared.member.event.MemberModifiedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -24,5 +25,11 @@ public class PostEventListener {
   @Transactional(propagation = REQUIRES_NEW)
   public void handle(MemberJoinedEvent event) {
     postFacade.syncMember(event.getMemberDto());
-  }
+  }// 포스트 멤버 회원가입 이벤트
+
+  @TransactionalEventListener(phase = AFTER_COMMIT)
+  @Transactional(propagation = REQUIRES_NEW)
+  public void handle(MemberModifiedEvent event) {
+    postFacade.syncMember(event.getMemberDto());
+  }// 포스트 멤버 갱신 이벤트
 }
