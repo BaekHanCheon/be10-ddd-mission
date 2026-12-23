@@ -1,0 +1,27 @@
+package com.back.shared.member.dto;
+
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.Post;
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
+@Getter
+public class MemberDto {
+  private final int id;
+  private final LocalDateTime createDate;
+  private final LocalDateTime modifyDate;
+  private final String username;
+  private final String nickname;
+
+  public MemberDto(Member member) {
+    this(
+        member.getId(),
+        member.getCreateDate(),
+        member.getModifyDate(),
+        member.getUsername(),
+        member.getNickname()
+    );
+  }
+}

@@ -6,10 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import lombok.Setter;
 
 @MappedSuperclass
 @Getter
 @NoArgsConstructor
+@Setter
 public abstract class ReplicaMember extends BaseMember {
   @Id
   private int id;
