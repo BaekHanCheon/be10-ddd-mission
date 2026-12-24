@@ -11,30 +11,31 @@ import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-    @Service
-    @RequiredArgsConstructor
-    public class PostWriteUseCase {
 
-      private final PostRepository postRepository;
-      private final EventPublisher eventPublisher;
-      private final MemberApiClient memberApiClient;
+@Service
+@RequiredArgsConstructor
+public class PostWriteUseCase {
 
-      public RsData<Post> write(PostMember author, String title, String content) {
-        Post post = postRepository.save(new Post(author, title, content));
+  private final PostRepository postRepository;
+  private final EventPublisher eventPublisher;
+  private final MemberApiClient memberApiClient;
 
-        eventPublisher.publish(
-            new PostCreatedEvent(
-                new PostDto(post)
-            )
-        );
+  public RsData<Post> write(PostMember author, String title, String content) {
+    Post post = postRepository.save(new Post(author, title, content));
 
-        String randomSecureTip = memberApiClient.getRandomSecureTip();
+    eventPublisher.publish(
+        new PostCreatedEvent(
+            new PostDto(post)
+        )
+    );
 
-        return new RsData<>(
-            "201-1",
-            "%d번 글이 생성되었습니다. 보안 팁 : %s"
-                .formatted(post.getId(), randomSecureTip),
-            post
-        );
-      }
+    String randomSecureTip = memberApiClient.getRandomSecureTip();
+
+    return new RsData<>(
+        "201-1",
+        "%d번 글이 생성되었습니다. 보안 팁 : %s"
+            .formatted(post.getId(), randomSecureTip),
+        post
+    );
+  }
 }
