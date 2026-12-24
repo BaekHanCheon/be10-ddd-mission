@@ -24,12 +24,12 @@ public class PostEventListener {
   @TransactionalEventListener(phase = AFTER_COMMIT)
   @Transactional(propagation = REQUIRES_NEW)
   public void handle(MemberJoinedEvent event) {
-    postFacade.syncMember(event.getMemberDto());
+    postFacade.syncMember(event.getMember());
   }// 포스트 멤버 회원가입 이벤트
 
   @TransactionalEventListener(phase = AFTER_COMMIT)
   @Transactional(propagation = REQUIRES_NEW)
   public void handle(MemberModifiedEvent event) {
-    postFacade.syncMember(event.getMemberDto());
+    postFacade.syncMember(event.getMember());
   }// 포스트 멤버 갱신 이벤트
 }

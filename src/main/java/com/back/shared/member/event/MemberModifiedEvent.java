@@ -7,5 +7,5 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public class MemberModifiedEvent {
-  private final MemberDto memberDto;
+  private final MemberDto member;
 }
