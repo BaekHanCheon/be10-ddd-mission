@@ -53,7 +53,6 @@ public class PostFacade {
             member.getActivityScore()
         );
 
-
         return postMemberRepository.save(_member);
     }
 }
