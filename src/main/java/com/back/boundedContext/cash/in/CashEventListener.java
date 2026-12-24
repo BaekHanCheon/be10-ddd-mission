@@ -6,6 +6,7 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
+import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -22,14 +23,21 @@ public class CashEventListener {
   @TransactionalEventListener(phase = AFTER_COMMIT)
   @Transactional(propagation = REQUIRES_NEW)
   public void handle(MemberJoinedEvent event) {
-    CashMember cashmember = cashFacade.syncMember(event.getMember());
 
-    cashFacade.createWallet(cashmember);
+    cashFacade.syncMember(event.getMember());
   }// 캐시 멤버 회원가입 이벤트
 
   @TransactionalEventListener(phase = AFTER_COMMIT)
   @Transactional(propagation = REQUIRES_NEW)
   public void handle(MemberModifiedEvent event) {
+
     cashFacade.syncMember(event.getMember());
   }// 캐시 멤버 갱신 이벤트
+
+  @TransactionalEventListener(phase = AFTER_COMMIT)
+  @Transactional(propagation = REQUIRES_NEW)
+  public void handle(CashMemberCreatedEvent event) {
+
+    cashFacade.createWallet(event.getMember());
+  }// 캐시 지갑 생성 이벤트
 }
