@@ -42,4 +42,8 @@ public class Cart extends BaseManualIdAndTime{
     this.itemsCount++;
   }
 
+  public void clearItems() {
+    items.clear();
+    itemsCount = 0;
+  }
 }
