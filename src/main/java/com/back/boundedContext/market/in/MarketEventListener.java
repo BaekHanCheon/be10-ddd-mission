@@ -4,6 +4,8 @@ import static org.springframework.transaction.annotation.Propagation.REQUIRES_NE
 import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMIT;
 
 import com.back.boundedContext.market.app.facade.MarketFacade;
+import com.back.shared.cash.event.CashMemberCreatedEvent;
+import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -28,4 +30,10 @@ public class MarketEventListener {
   public void handle(MemberModifiedEvent event) {
     marketFacade.syncMember(event.getMember());
   }
+
+  @TransactionalEventListener(phase = AFTER_COMMIT)
+  @Transactional(propagation = REQUIRES_NEW)
+  public void handle(MarketMemberCreatedEvent event) {
+    marketFacade.createCart(event.getMember());
+  }//  생성 이벤트
 }

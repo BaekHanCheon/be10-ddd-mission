@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.in;
 
 import com.back.boundedContext.market.app.facade.MarketFacade;
+import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.shared.post.dto.PostDto;
@@ -23,9 +24,9 @@ public class MarketDataInit {
     private final PostApiClient postApiClient;
 
     public MarketDataInit(
-            @Lazy MarketDataInit self,
-            MarketFacade marketFacade,
-            PostApiClient postApiClient) {
+        @Lazy MarketDataInit self,
+        MarketFacade marketFacade,
+        PostApiClient postApiClient) {
         this.self = self;
         this.marketFacade = marketFacade;
         this.postApiClient = postApiClient;
@@ -36,6 +37,7 @@ public class MarketDataInit {
     public ApplicationRunner marketDataInitApplicationRunner() {
         return args -> {
             self.makeBaseProducts();
+            self.makeBaseCartItems();
         };
     }
 
@@ -57,63 +59,95 @@ public class MarketDataInit {
         MarketMember user3MarketMember = marketFacade.findMemberByUsername("user3").get();
 
         Product product1 = marketFacade.createProduct(
-                user1MarketMember,
-                "Post",
-                post1.getId(),
-                post1.getTitle(),
-                post1.getContent(),
-                10_000,
-                10_000
+            user1MarketMember,
+            "Post",
+            post1.getId(),
+            post1.getTitle(),
+            post1.getContent(),
+            10_000,
+            10_000
         );
 
         Product product2 = marketFacade.createProduct(
-                user1MarketMember,
-                "Post",
-                post2.getId(),
-                post2.getTitle(),
-                post2.getContent(),
-                15_000,
-                15_000
+            user1MarketMember,
+            "Post",
+            post2.getId(),
+            post2.getTitle(),
+            post2.getContent(),
+            15_000,
+            15_000
         );
 
         Product product3 = marketFacade.createProduct(
-                user1MarketMember,
-                "Post",
-                post3.getId(),
-                post3.getTitle(),
-                post3.getContent(),
-                20_000,
-                20_000
+            user1MarketMember,
+            "Post",
+            post3.getId(),
+            post3.getTitle(),
+            post3.getContent(),
+            20_000,
+            20_000
         );
 
         Product product4 = marketFacade.createProduct(
-                user2MarketMember,
-                "Post",
-                post4.getId(),
-                post4.getTitle(),
-                post4.getContent(),
-                25_000,
-                25_000
+            user2MarketMember,
+            "Post",
+            post4.getId(),
+            post4.getTitle(),
+            post4.getContent(),
+            25_000,
+            25_000
         );
 
         Product product5 = marketFacade.createProduct(
-                user2MarketMember,
-                "Post",
-                post5.getId(),
-                post5.getTitle(),
-                post5.getContent(),
-                30_000,
-                30_000
+            user2MarketMember,
+            "Post",
+            post5.getId(),
+            post5.getTitle(),
+            post5.getContent(),
+            30_000,
+            30_000
         );
 
         Product product6 = marketFacade.createProduct(
-                user3MarketMember,
-                "Post",
-                post6.getId(),
-                post6.getTitle(),
-                post6.getContent(),
-                35_000,
-                35_000
+            user3MarketMember,
+            "Post",
+            post6.getId(),
+            post6.getTitle(),
+            post6.getContent(),
+            35_000,
+            35_000
         );
+    }
+
+    @Transactional
+    public void makeBaseCartItems() {
+        MarketMember user1Member = marketFacade.findMemberByUsername("user1").get();
+        MarketMember user2Member = marketFacade.findMemberByUsername("user2").get();
+        MarketMember user3Member = marketFacade.findMemberByUsername("user3").get();
+
+        Cart cart1 = marketFacade.findCartByBuyer(user1Member).get();
+        Cart cart2 = marketFacade.findCartByBuyer(user2Member).get();
+        Cart cart3 = marketFacade.findCartByBuyer(user3Member).get();
+
+        Product product1 = marketFacade.findProductById(1).get();
+        Product product2 = marketFacade.findProductById(2).get();
+        Product product3 = marketFacade.findProductById(3).get();
+        Product product4 = marketFacade.findProductById(4).get();
+        Product product5 = marketFacade.findProductById(5).get();
+        Product product6 = marketFacade.findProductById(6).get();
+
+        if (cart1.hasItems()) return;
+
+        cart1.addItem(product1);
+        cart1.addItem(product2);
+        cart1.addItem(product3);
+        cart1.addItem(product4);
+
+        cart2.addItem(product1);
+        cart2.addItem(product2);
+        cart2.addItem(product3);
+
+        cart3.addItem(product1);
+        cart3.addItem(product2);
     }
 }
