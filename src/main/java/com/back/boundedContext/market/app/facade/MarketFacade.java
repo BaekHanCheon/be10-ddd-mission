@@ -102,7 +102,8 @@ public class MarketFacade {
 
   @Transactional
   public void requestPayment(Order order, long pgPaymentAmount) {
-    order.requestPayment(pgPaymentAmount);
+    findOrderById(order.getId()).get().requestPayment(pgPaymentAmount); //주문시 회원정보가 lazy여서 누락되어서 추가한 코드
+    //order.requestPayment(pgPaymentAmount);
   }
 
   @Transactional
