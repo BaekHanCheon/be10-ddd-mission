@@ -1,6 +1,9 @@
 package com.back.boundedContext.payout.app.useCase;
 
 import com.back.shared.market.dto.OrderDto;
+import com.back.shared.market.dto.OrderItemDto;
+import com.back.shared.market.out.MarketApiClient;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -9,7 +12,15 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class PayoutAddPayoutCandidateItemsUseCase {
+
+  private final MarketApiClient marketApiClient;
+
   public void addPayoutCandidateItems(OrderDto order) {
-    log.debug("addPayoutCandidateItems.order: {}", order.getId());
+
+    List<OrderItemDto> items = marketApiClient.getOrderItems(order.getId());
+
+    items.forEach(item -> {
+      log.debug("orderItem.id : {}", item.getId());
+    });
   }
 }
